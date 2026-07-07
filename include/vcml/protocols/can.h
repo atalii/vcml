@@ -82,6 +82,9 @@ public:
     virtual void can_receive(can_frame& frame);
     virtual bool can_rx_pop(can_frame& frame);
 
+    /* Return true iff an immediately subsequent can_rx_pop would return false. */
+    virtual bool can_rx_queue_is_empty();
+
 private:
     queue<can_frame> m_rx_queue;
 };
