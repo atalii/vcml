@@ -107,12 +107,16 @@ void can_host::can_receive(can_frame& frame) {
 }
 
 bool can_host::can_rx_pop(can_frame& frame) {
-    if (m_rx_queue.empty())
+    if (can_rx_queue_is_empty())
         return false;
 
     frame = std::move(m_rx_queue.front());
     m_rx_queue.pop();
     return true;
+}
+
+bool can_host::can_rx_queue_is_empty() {
+    return m_rx_queue.empty();
 }
 
 can_base_initiator_socket::can_base_initiator_socket(const char* nm,
