@@ -1005,6 +1005,7 @@ void gdbserver::handle_disconnect(int client) {
 
 void gdbserver::add_target(target* tgt) {
     VCML_ERROR_ON(!tgt, "target cannot be a nullptr");
+    VCML_ERROR_ON(!tgt->arch(), "target arch cannot be a nullptr");
 
     const gdbarch* arch = gdbarch::lookup(tgt->arch());
     if (arch == nullptr)
