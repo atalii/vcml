@@ -206,6 +206,16 @@ const gdbarch gdbarch::ARM_M = gdbarch(
             "r11", "r12", "sp", "lr", "pc", "xpsr" } },
     });
 
+const gdbarch gdbarch::I386 = gdbarch(
+    "i386", "i386", "none",
+    {
+        { "org.gnu.gdb.i386.core",
+	  { "eax", "ecx", "edx", "ebx", "esp", "ebp", "esi", "edi", "eip",
+	    "eflags", "cs", "ss", "ds", "es", "fs", "gs", "st0", "st1", "st2",
+	    "st3", "st4", "st5", "st6", "st7", "fctrl", "fstat", "ftag", "fiseg",
+	    "fioff", "foseg", "fooff", "fop" } },
+    });
+
 const gdbarch gdbarch::OR1K = gdbarch(
     "or1k", "or1k", "none",
     {
