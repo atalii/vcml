@@ -3,8 +3,8 @@
  * Copyright (C) 2022 MachineWare GmbH                                        *
  * All Rights Reserved                                                        *
  *                                                                            *
- * This is work is licensed under the terms described in the LICENSE file     *
- * found in the root directory of this source tree.                           *
+ * This work is licensed under the terms described in the LICENSE file found  *
+ * in the root directory of this source tree.                                 *
  *                                                                            *
  ******************************************************************************/
 
@@ -46,6 +46,12 @@ public:
     static void define(const string& type, create_fn fn);
     static backend* create(bridge* br, const string& type);
 };
+
+using send_fn = function<void(const u8* data, size_t s)>;
+using recv_fn = function<void(u8* data, size_t s)>;
+
+void serialize(const can_frame& f, const send_fn& send);
+void deserialize(can_frame& f, const recv_fn& recv);
 
 #define VCML_DEFINE_CAN_BACKEND(name, fn)        \
     MWR_CONSTRUCTOR(define_can_backend_##name) { \

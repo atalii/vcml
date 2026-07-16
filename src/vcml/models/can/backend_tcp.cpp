@@ -3,8 +3,8 @@
  * Copyright (C) 2025 MachineWare GmbH                                        *
  * All Rights Reserved                                                        *
  *                                                                            *
- * This is work is licensed under the terms described in the LICENSE file     *
- * found in the root directory of this source tree.                           *
+ * This work is licensed under the terms described in the LICENSE file found  *
+ * in the root directory of this source tree.                                 *
  *                                                                            *
  ******************************************************************************/
 
@@ -21,9 +21,11 @@ void backend_tcp::iothread() {
         try {
             int client = m_socket.poll(100);
             if (client >= 0) {
-                can_frame frame;
-                m_socket.recv(client, frame);
-                send_to_guest(frame);
+                can_frame frame{};
+                deserialize(frame, [&](u8* buffer, size_t buflen) {
+                    m_socket.recv(client, buffer, buflen);
+                });
+                send_to_guest(std::move(frame));
             }
         } catch (...) {
             // ignored
@@ -52,7 +54,9 @@ void backend_tcp::send_to_host(const can_frame& frame) {
     const auto& clients = m_socket.clients();
     for (int client : clients) {
         try {
-            m_socket.send(client, frame);
+            serialize(frame, [&](const u8* buffer, size_t buflen) {
+                m_socket.send(client, buffer, buflen);
+            });
         } catch (...) {
             // nothing to do
         }

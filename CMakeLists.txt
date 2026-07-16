@@ -3,13 +3,13 @@
  # Copyright (C) 2023 MachineWare GmbH                                        #
  # All Rights Reserved                                                        #
  #                                                                            #
- # This is work is licensed under the terms described in the LICENSE file     #
- # found in the root directory of this source tree.                           #
+ # This work is licensed under the terms described in the LICENSE file found  #
+ # in the root directory of this source tree.                                 #
  #                                                                            #
  ##############################################################################
 
 cmake_minimum_required(VERSION 3.16)
-project(vcml VERSION 2026.07.01 LANGUAGES C CXX)
+project(vcml VERSION 2026.07.09 LANGUAGES C CXX)
 
 option(VCML_USE_SDL2 "Use SDL2 for rendering" ON)
 option(VCML_USE_SLIRP "Use SLIRP for networking" ON)

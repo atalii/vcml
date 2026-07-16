@@ -3,8 +3,8 @@
  * Copyright (C) 2025 MachineWare GmbH                                        *
  * All Rights Reserved                                                        *
  *                                                                            *
- * This is work is licensed under the terms described in the LICENSE file     *
- * found in the root directory of this source tree.                           *
+ * This work is licensed under the terms described in the LICENSE file found  *
+ * in the root directory of this source tree.                                 *
  *                                                                            *
  ******************************************************************************/
 
@@ -19,7 +19,7 @@ void gateway::can_receive(const can_target_socket& sock, can_frame& frame) {
     tx.linid = frame.id();
 
     size_t len = min(tx.size(), frame.length());
-    memcpy(tx.data, frame.data, len);
+    memcpy(tx.data, frame.data.data(), len);
 
     lin_out.transport(tx);
 
@@ -29,7 +29,7 @@ void gateway::can_receive(const can_target_socket& sock, can_frame& frame) {
     }
 
     frame.msgid &= ~CAN_ERR;
-    memcpy(frame.data, tx.data, len);
+    memcpy(frame.data.data(), tx.data, len);
 }
 
 gateway::gateway(const sc_module_name& nm):
