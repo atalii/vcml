@@ -24,7 +24,7 @@ option(VCML_UNITY_BUILD "Enable unity build" OFF)
 set(VCML_LINTER "" CACHE STRING "Code linter to use")
 
 include(cmake/common.cmake)
-find_github_repo(mwr "machineware-gmbh/mwr")
+find_github_repo(mwr "atalii/mwr")
 find_package(Git REQUIRED)
 find_package(SystemC "2.3.0" REQUIRED)
 
